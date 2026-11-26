@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 224 48" role="img" aria-labelledby="t"><title id="t">ELESS</title>
+<g fill="none" stroke-width="8">
+<g stroke="#080808">
+<path d="M32 4H14A10 10 0 0 0 4 14V26A10 10 0 0 0 14 36H32"/>
+<path transform="translate(50 0)" d="M4 0V26A10 10 0 0 0 14 36H30"/>
+<path transform="translate(90 0)" d="M32 4H14A10 10 0 0 0 4 14V26A10 10 0 0 0 14 36H32"/><path transform="translate(90 0)" d="M15 20H30"/>
+<path transform="translate(136 0)" d="M33 4H13A8 8 0 0 0 13 20H21A8 8 0 0 1 21 36H1"/>
+<path transform="translate(182 0)" d="M33 4H13A8 8 0 0 0 13 20H21A8 8 0 0 1 21 36H1"/>
+</g>
+<path stroke="#E50920" d="M15 20H38"/>
+</g></svg>

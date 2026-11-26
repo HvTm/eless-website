@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ELESS Brand Sheet</title>
+<style>
+  :root { --ink:#080808; --coal:#121212; --line:#232323; --red:#E50920; --red-deep:#A10616; --mute:#A0A0A0; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ink); color:#fff; font:15px/1.6 system-ui, sans-serif; padding:48px 24px; }
+  main { max-width:1080px; margin:0 auto; }
+  h1 { font-size:28px; margin:0 0 4px; letter-spacing:.02em; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.14em; color:var(--mute); margin:56px 0 16px; font-weight:600; }
+  p.lead { color:var(--mute); margin:0; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+  .card { border:1px solid var(--line); border-radius:16px; padding:28px; background:var(--coal); display:flex; flex-direction:column; gap:16px; }
+  .card.light { background:#fff; color:var(--ink); border-color:#e5e5e5; }
+  .card.red { background:var(--red); border-color:var(--red); }
+  .stage { min-height:120px; display:grid; place-items:center; }
+  .stage img { max-width:100%; }
+  .label { font-size:12px; color:var(--mute); }
+  .card.light .label { color:#666; }
+  .card.red .label { color:#ffd6da; }
+  .pick { outline:2px solid var(--red); }
+  .tag { display:inline-block; font-size:11px; background:var(--red); color:#fff; border-radius:99px; padding:2px 10px; margin-inline-start:8px; vertical-align:middle; }
+  .sizes { display:flex; align-items:end; gap:24px; flex-wrap:wrap; }
+  .swatch { border-radius:12px; height:88px; border:1px solid var(--line); }
+  code { font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ELESS — Brand Identity</h1>
+  <p class="lead">Digital solutions agency · bold, technical, forward-looking · black &amp; signal red.</p>
+
+  <h2>Concepts</h2>
+  <div class="grid">
+    <div class="card pick">
+      <div class="stage"><img src="../public/brand/logo-icon.svg" width="96" alt="Concept A"></div>
+      <div><strong>A · Pixel E</strong><span class="tag">Selected</span>
+        <div class="label">The E's middle arm breaks off into a single square pixel that moves ahead of the letter: digital, forward motion, "less is more". Bold enough to read as a 16px favicon.</div></div>
+    </div>
+    <div class="card">
+      <div class="stage">
+        <svg viewBox="0 0 64 64" width="96" aria-label="Concept B"><rect width="64" height="64" rx="14" fill="#E50920"/><rect x="17" y="17" width="30" height="7" fill="#fff"/><rect x="17" y="28.5" width="22" height="7" fill="#fff"/><rect x="17" y="40" width="14" height="7" fill="#fff"/></svg>
+      </div>
+      <div><strong>B · Reduction</strong>
+        <div class="label">Three bars that get shorter, spelling out "less". Clean, but it reads like a list or menu icon more than a letter.</div></div>
+    </div>
+    <div class="card">
+      <div class="stage">
+        <svg viewBox="0 0 64 64" width="96" aria-label="Concept C"><rect width="64" height="64" rx="14" fill="#E50920"/><path d="M27 15H16V49H27" fill="none" stroke="#fff" stroke-width="7"/><path d="M23 32H39" stroke="#fff" stroke-width="7"/><path d="M37 15H48V49H37" fill="none" stroke="#fff" stroke-width="7" opacity=".35"/></svg>
+      </div>
+      <div><strong>C · Bracket</strong>
+        <div class="label">A code bracket that turns into an E. Sounds clever, but it says "developers only" and gets muddy at small sizes.</div></div>
+    </div>
+  </div>
+
+  <h2>Primary lockup</h2>
+  <div class="grid">
+    <div class="card"><div class="stage"><img src="../public/brand/logo-dark.svg" width="300" alt="ELESS logo on dark"></div><div class="label">logo-dark.svg — on dark backgrounds (site default)</div></div>
+    <div class="card light"><div class="stage"><img src="../public/brand/logo.svg" width="300" alt="ELESS logo on light"></div><div class="label">logo.svg / logo-light.svg — on light backgrounds</div></div>
+  </div>
+
+  <h2>Alternates &amp; monochrome</h2>
+  <div class="grid">
+    <div class="card"><div class="stage"><img src="../public/brand/logo-stacked-dark.svg" width="150" alt=""></div><div class="label">logo-stacked-dark.svg</div></div>
+    <div class="card light"><div class="stage"><img src="../public/brand/logo-stacked.svg" width="150" alt=""></div><div class="label">logo-stacked.svg</div></div>
+    <div class="card light"><div class="stage"><img src="../public/brand/logo-mono-black.svg" width="240" alt=""></div><div class="label">logo-mono-black.svg</div></div>
+    <div class="card red"><div class="stage"><img src="../public/brand/logo-mono-white.svg" width="240" alt=""></div><div class="label">logo-mono-white.svg — on red / photos</div></div>
+    <div class="card light"><div class="stage"><img src="../public/brand/wordmark.svg" width="220" alt=""></div><div class="label">wordmark.svg</div></div>
+    <div class="card light"><div class="stage"><img src="../public/brand/logo-icon-mono.svg" width="96" alt=""></div><div class="label">logo-icon-mono.svg</div></div>
+  </div>
+
+  <h2>Small-size test</h2>
+  <div class="grid">
+    <div class="card"><div class="sizes">
+      <img src="../public/brand/logo-icon.svg" width="16" alt=""><img src="../public/brand/logo-icon.svg" width="24" alt=""><img src="../public/brand/logo-icon.svg" width="32" alt=""><img src="../public/brand/logo-icon.svg" width="48" alt=""><img src="../public/brand/logo-icon.svg" width="64" alt="">
+      <img src="../public/brand/logo-dark.svg" height="24" alt=""><img src="../public/brand/logo-dark.svg" height="32" alt="">
+    </div><div class="label">16 · 24 · 32 · 48 · 64 px icon; lockup at 24 and 32 px tall</div></div>
+  </div>
+
+  <h2>Color</h2>
+  <div class="grid">
+    <div><div class="swatch" style="background:#E50920"></div><div class="label"><strong style="color:#fff">Signal Red</strong> — primary · <code>#E50920</code></div></div>
+    <div><div class="swatch" style="background:#A10616"></div><div class="label"><strong style="color:#fff">Deep Red</strong> — secondary / hover · <code>#A10616</code></div></div>
+    <div><div class="swatch" style="background:#080808"></div><div class="label"><strong style="color:#fff">Ink</strong> — background · <code>#080808</code></div></div>
+    <div><div class="swatch" style="background:#121212"></div><div class="label"><strong style="color:#fff">Coal</strong> — surfaces · <code>#121212</code></div></div>
+    <div><div class="swatch" style="background:#FFFFFF"></div><div class="label"><strong style="color:#fff">White</strong> — text · <code>#FFFFFF</code></div></div>
+    <div><div class="swatch" style="background:#A0A0A0"></div><div class="label"><strong style="color:#fff">Mute</strong> — secondary text · <code>#A0A0A0</code></div></div>
+  </div>
+
+  <h2>Typography</h2>
+  <div class="card">
+    <div class="label" style="color:#ddd">
+      <strong>Wordmark:</strong> custom geometric lettering, drawn as vector paths (no font needed). It uses a single stroke weight, with shortened middle arms on the E's that echo the pixel in the mark.<br>
+      <strong>Latin headings / numbers:</strong> Unbounded 500–800 · <strong>Arabic display:</strong> Alexandria 600–800 · <strong>Body:</strong> IBM Plex Sans Arabic 300–600.
+    </div>
+  </div>
+</main>
+</body>
+</html>

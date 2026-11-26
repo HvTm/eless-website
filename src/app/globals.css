@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #080808;
+  --color-coal: #121212;
+  --color-coal-2: #181818;
+  --color-line: #232323;
+  --color-red: #e50920;
+  --color-red-deep: #a10616;
+  --color-mute: #a0a0a0;
+  --color-white: #ffffff;
+
+  --font-display: var(--font-kufi), system-ui, sans-serif;
+  --font-sans: var(--font-kufi), system-ui, sans-serif;
+  --font-brand: var(--font-unbounded), system-ui, sans-serif;
+  --font-num: var(--font-grotesk), ui-monospace, system-ui, sans-serif;
+
+  --animate-dash: dash 3.2s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -120;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  background: var(--color-ink);
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-red);
+  color: var(--color-white);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Number design system ----------
+   Every displayed number uses Space Grotesk with tabular, lining figures so
+   digits align in columns and read cleanly inside Arabic RTL text. */
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+  letter-spacing: 0.02em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Section index: "01 ⁄ خدماتنا" */
+.section-index {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Oversized outlined numeral with a red underline mark */
+.num-display {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  direction: ltr;
+  unicode-bidi: isolate;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.22);
+  transition: -webkit-text-stroke-color 0.35s ease, color 0.35s ease;
+}
+.group:hover .num-display,
+.num-display[data-active="true"] {
+  -webkit-text-stroke-color: rgb(229 9 32 / 0.9);
+}
+
+/* Page-wide faint grid, fading toward the bottom of the viewport */
+.page-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.022) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 85%);
+}
+
+/* Primary button sheen on hover */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateX(110%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.22), transparent);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-sheen:hover::after {
+  transform: translateX(-110%) skewX(-20deg);
+}
+
+/* Nav link hover: red bar grows from the centre */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 1rem;
+  bottom: 0.25rem;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--color-red);
+  transform: scaleX(0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Fine engineering grid used behind the hero and CTA */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Card with a red light that follows the pointer (set via --x / --y) */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--x, 50%) var(--y, 50%),
+    rgb(229 9 32 / 0.16),
+    transparent 60%
+  );
+}
+.spotlight:hover::before,
+.spotlight:focus-within::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

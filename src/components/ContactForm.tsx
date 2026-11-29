@@ -41,7 +41,7 @@ function whatsappText(v: Values) {
 }
 
 const field =
-  "w-full rounded-xl border bg-ink/60 px-4 py-3.5 text-white placeholder:text-white/30 outline-none transition focus:border-red focus:ring-4 focus:ring-red/15";
+  "w-full rounded-lg border bg-ink/50 px-4 py-3.5 text-white placeholder:text-white/30 outline-none transition duration-200 hover:border-white/25 focus:border-red focus:bg-ink/70 focus:ring-4 focus:ring-red/10";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   return (
@@ -52,7 +52,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
-          className="mt-1.5 text-sm text-[#ff4d5e]"
+          className="mt-1.5 text-sm text-[#FFA08F]"
         >
           {message}
         </motion.p>
@@ -136,10 +136,13 @@ export function ContactForm() {
   });
 
   const err = (k: keyof Values) => <FieldError id={`${uid}-${k}-err`} message={show(k)} />;
-  const label = (k: keyof Values, text: string, optional = false) => (
-    <label htmlFor={`${uid}-${k}`} className="mb-2 flex items-center justify-between text-sm font-medium text-white/85">
+  const label = (k: keyof Values, text: string, no: number, optional = false) => (
+    <label htmlFor={`${uid}-${k}`} className="mb-2.5 flex items-center gap-2.5 text-sm font-medium text-white/85">
+      <span className="section-index text-[11px] text-red/80" aria-hidden="true">
+        {String(no).padStart(2, "0")}
+      </span>
       {text}
-      {optional && <span className="text-xs font-normal text-white/35">اختياري</span>}
+      {optional && <span className="ms-auto text-xs font-normal text-white/35">اختياري</span>}
     </label>
   );
 
@@ -174,15 +177,15 @@ export function ContactForm() {
   }
 
   return (
-    <form noValidate onSubmit={onSubmit} className="space-y-5" aria-label="نموذج طلب مشروع">
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form noValidate onSubmit={onSubmit} className="space-y-6" aria-label="نموذج طلب مشروع">
+      <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          {label("name", "الاسم الكامل")}
+          {label("name", "الاسم الكامل", 1)}
           <input {...ctrl("name")} type="text" autoComplete="name" placeholder="مثال: أحمد علي" />
           {err("name")}
         </div>
         <div>
-          {label("phone", "رقم الهاتف")}
+          {label("phone", "رقم الهاتف", 2)}
           <input
             {...ctrl("phone")}
             type="tel"
@@ -196,9 +199,9 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
         <div>
-          {label("business", "طبيعة المشروع", true)}
+          {label("business", "طبيعة المشروع", 3, true)}
           <div className="relative">
             <select {...ctrl("business")} className={`${ctrl("business").className} appearance-none pe-4 ps-10 ${values.business ? "" : "text-white/40"}`}>
               <option value="">اختر طبيعة مشروعك</option>
@@ -212,7 +215,7 @@ export function ContactForm() {
           </div>
         </div>
         <div>
-          {label("service", "الخدمة المطلوبة")}
+          {label("service", "الخدمة المطلوبة", 4)}
           <div className="relative">
             <select {...ctrl("service")} className={`${ctrl("service").className} appearance-none pe-4 ps-10 ${values.service ? "" : "text-white/40"}`}>
               <option value="" disabled>
@@ -234,7 +237,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        {label("message", "وصف المشروع")}
+        {label("message", "وصف المشروع", 5)}
         <textarea
           {...ctrl("message")}
           rows={5}
@@ -245,7 +248,7 @@ export function ContactForm() {
       </div>
 
       {/* Option 1: delivered to our inbox, confirmed by Formspree */}
-      <div className="space-y-3">
+      <div className="space-y-3 border-t border-white/10 pt-6">
         <button
           type="submit"
           disabled={sending}
@@ -256,7 +259,7 @@ export function ContactForm() {
           {sending ? "جارٍ الإرسال…" : "إرسال الطلب"}
         </button>
         {sendError ? (
-          <p role="alert" className="text-sm text-[#ff4d5e]">
+          <p role="alert" className="text-sm text-[#FFA08F]">
             تعذّر إرسال الطلب. تأكد من اتصالك بالإنترنت وحاول مرة أخرى، أو أرسله عبر واتساب من الأسفل.
           </p>
         ) : (
@@ -265,7 +268,7 @@ export function ContactForm() {
       </div>
 
       {/* Option 2: WhatsApp — prepared message, the visitor presses send */}
-      <div className="relative rounded-2xl border border-white/[0.08] bg-ink/40 p-4 sm:p-5">
+      <div className="relative rounded-xl border border-white/10 bg-ink/40 p-4 sm:p-5">
         <p className="mb-4 flex items-center gap-3 text-sm text-mute">
           <span className="h-px flex-1 bg-white/10" aria-hidden="true" />
           أو أرسله عبر واتساب

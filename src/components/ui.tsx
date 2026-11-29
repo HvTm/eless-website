@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, type HTMLMotionProps } from "motion/react";
-import { Check, Copy, Phone as PhoneIcon } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import type { Phone } from "@/lib/site";
 
@@ -13,8 +13,9 @@ const E_SPINE = "M32 4H14A10 10 0 0 0 4 14V26A10 10 0 0 0 14 36H32";
 const E_MINUS = "M15 20H38";
 const L_PATH = "M4 0V26A10 10 0 0 0 14 36H30";
 const S_PATH = "M33 4H13A8 8 0 0 0 13 20H21A8 8 0 0 1 21 36H1";
-const RED = "#E50920";
-const INK = "#080808";
+const RED = "#F6B27A";
+const INK = "#4A0D14";
+const LIGHT = "#FFF3EA";
 
 type MarkTone = "dark" | "red" | "bare";
 
@@ -25,8 +26,9 @@ export function LogoMark({ className = "size-8", tone = "dark" }: { className?: 
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
       {tile && <rect width="64" height="64" rx="15" fill={tile} />}
       <g fill="none" strokeWidth={8} transform="translate(13 12)">
-        <path stroke={tone === "bare" ? "currentColor" : "#fff"} d={E_SPINE} />
-        <path stroke={tone === "red" ? INK : RED} d={E_MINUS} />
+        {/* On the pink tile the E is navy and the minus light; elsewhere the E is light and the minus pink. */}
+        <path stroke={tone === "bare" ? "currentColor" : tone === "red" ? INK : LIGHT} d={E_SPINE} />
+        <path stroke={tone === "red" ? LIGHT : RED} d={E_MINUS} />
       </g>
     </svg>
   );
@@ -150,7 +152,7 @@ export function SectionHeading({
         className={`mb-4 flex items-center gap-3 text-sm font-medium text-red ${center ? "justify-center" : ""}`}
       >
         {index && (
-          <span className="section-index flex items-baseline gap-1.5 text-base text-white" aria-hidden="true">
+          <span className="section-index flex items-baseline gap-1.5 text-base text-sky" aria-hidden="true">
             {index}
             <span className="text-white/25">/</span>
           </span>
@@ -226,76 +228,6 @@ export function PhoneDigits({ p, className = "" }: { p: Phone; className?: strin
     <span className={`num ${className}`}>
       <span className="text-red">{prefix}</span> {rest.join(" ")}
     </span>
-  );
-}
-
-const action =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-sm font-semibold transition focus-visible:outline-offset-2";
-
-/** Full contact card for one line: number, international format, copy / call / WhatsApp. */
-export function PhoneCard({ p, index }: { p: Phone; index: number }) {
-  const { copied, copy } = useCopy();
-  return (
-    <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-coal p-5 transition-colors hover:border-red/35 sm:p-6">
-      <span
-        className="absolute inset-y-6 right-0 w-[2px] origin-top scale-y-0 bg-red transition-transform duration-500 group-hover:scale-y-100"
-        aria-hidden="true"
-      />
-      <div className="flex items-center justify-between gap-4">
-        <p className="flex items-center gap-2.5 text-sm text-mute">
-          <span className="section-index text-xs text-white/40">{String(index + 1).padStart(2, "0")}</span>
-          {p.label}
-        </p>
-        <span className="num text-xs text-white/35">{p.intlGrouped}</span>
-      </div>
-
-      <a
-        href={p.tel}
-        className="mt-3 block text-right text-[1.7rem] leading-tight font-medium text-white transition-colors hover:text-white/80 sm:text-[2rem]"
-        aria-label={`اتصال بالرقم ${p.display}`}
-      >
-        <PhoneDigits p={p} />
-      </a>
-
-      <div className="mt-5 grid grid-cols-3 gap-2">
-        <button
-          type="button"
-          onClick={() => copy(p.display)}
-          className={`${action} border ${copied ? "border-red/50 bg-red/10 text-white" : "border-white/10 text-white/85 hover:border-white/30"}`}
-          aria-label={copied ? `تم نسخ الرقم ${p.display}` : `نسخ الرقم ${p.display}`}
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            {copied ? (
-              <motion.span key="ok" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }}>
-                <Check className="size-4 text-red" />
-              </motion.span>
-            ) : (
-              <motion.span key="cp" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }}>
-                <Copy className="size-4" />
-              </motion.span>
-            )}
-          </AnimatePresence>
-          {copied ? "تم النسخ" : "نسخ"}
-        </button>
-        <a href={p.tel} className={`${action} border border-white/10 text-white/85 hover:border-red hover:bg-red hover:text-white`}>
-          <PhoneIcon className="size-4" />
-          اتصال
-        </a>
-        <a
-          href={p.whatsapp}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`مراسلة ${p.display} على واتساب`}
-          className={`${action} bg-[#25D366]/10 text-[#3ee07f] hover:bg-[#25D366] hover:text-ink`}
-        >
-          <WhatsAppIcon className="size-4" />
-          واتساب
-        </a>
-      </div>
-      <span role="status" aria-live="polite" className="sr-only">
-        {copied ? `تم نسخ الرقم ${p.display}` : ""}
-      </span>
-    </div>
   );
 }
 

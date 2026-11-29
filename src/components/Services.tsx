@@ -57,7 +57,7 @@ function ServiceCard({ s, index, onOpen }: { s: Service; index: number; onOpen: 
 
         <div className={`${featured ? "grid gap-8 sm:grid-cols-[1fr_auto] sm:items-end" : ""}`}>
           <div>
-            <div className="mb-7 grid size-14 place-items-center rounded-2xl border border-white/10 bg-ink text-red transition duration-300 group-hover:border-red/50 group-hover:shadow-[0_0_30px_-4px_rgb(229_9_32/0.6)]">
+            <div className="mb-7 grid size-14 place-items-center rounded-2xl border border-white/10 bg-ink text-red transition duration-300 group-hover:border-red/50 group-hover:shadow-[0_0_30px_-4px_rgb(246_178_122/0.6)]">
               <Icon className="size-6" strokeWidth={1.6} />
             </div>
             <p dir="ltr" className="mb-2 text-right font-brand text-[11px] tracking-wider text-white/35">
@@ -85,7 +85,7 @@ function ServiceCard({ s, index, onOpen }: { s: Service; index: number; onOpen: 
           }`}
           aria-hidden="true"
         >
-          <span className="grid size-8 place-items-center rounded-full border border-white/15 transition group-hover:rotate-90 group-hover:border-red group-hover:bg-red">
+          <span className="grid size-8 place-items-center rounded-full border border-white/15 transition group-hover:rotate-90 group-hover:border-red group-hover:bg-red group-hover:text-ink">
             <Plus className="size-4" />
           </span>
           اعرف التفاصيل
@@ -133,7 +133,7 @@ function ServiceDialog({ s, index, onClose }: { s: Service | null; index: number
           initial={{ opacity: 0, y: 30, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="relative max-h-[88dvh] overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-coal shadow-[0_40px_120px_-30px_rgb(229_9_32/0.35)] max-sm:rounded-b-none"
+          className="relative max-h-[88dvh] overflow-x-hidden overflow-y-auto overscroll-contain rounded-3xl border border-white/10 bg-coal shadow-[0_40px_120px_-30px_rgb(246_178_122/0.35)] max-sm:rounded-b-none"
         >
           <div className="pointer-events-none absolute -top-32 -left-24 size-72 rounded-full bg-red/20 blur-[100px]" aria-hidden="true" />
 
@@ -156,7 +156,7 @@ function ServiceDialog({ s, index, onClose }: { s: Service | null; index: number
               onClick={onClose}
               aria-label="إغلاق"
               data-autofocus
-              className="grid size-11 shrink-0 place-items-center rounded-full border border-white/10 text-white transition hover:border-red hover:bg-red"
+              className="grid size-11 shrink-0 place-items-center rounded-full border border-white/10 text-white transition hover:border-red hover:bg-red hover:text-ink"
             >
               <X className="size-5" />
             </button>

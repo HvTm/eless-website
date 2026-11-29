@@ -57,7 +57,7 @@ export function Process() {
         <div className="relative">
           <div className="absolute inset-x-[12.5%] top-[2.25rem] h-px bg-white/10" aria-hidden="true">
             <motion.div
-              className="h-full origin-right bg-red shadow-[0_0_12px_rgb(229_9_32/0.8)]"
+              className="h-full origin-right bg-red shadow-[0_0_12px_rgb(246_178_122/0.8)]"
               initial={false}
               animate={{ scaleX: fill }}
               transition={{ duration: 0.8, ease }}
@@ -92,7 +92,7 @@ export function Process() {
                   <span
                     className={`relative grid size-[4.5rem] place-items-center rounded-full border transition-all duration-500 group-focus-visible:outline-2 group-focus-visible:outline-offset-4 group-focus-visible:outline-red ${
                       on
-                        ? "border-red bg-red text-white shadow-[0_0_40px_-6px_rgb(229_9_32/0.8)]"
+                        ? "border-red bg-red text-ink shadow-[0_0_40px_-6px_rgb(246_178_122/0.8)]"
                         : done
                           ? "border-red/60 bg-ink text-red"
                           : "border-white/12 bg-ink text-white/50 group-hover:border-white/35 group-hover:text-white"
@@ -106,7 +106,7 @@ export function Process() {
                           cy="50"
                           r="48"
                           fill="none"
-                          stroke="rgb(229 9 32 / 0.6)"
+                          stroke="rgb(246 178 122 / 0.6)"
                           strokeWidth="1.5"
                           initial={{ pathLength: 0 }}
                           animate={{ pathLength: 1 }}
@@ -210,7 +210,7 @@ export function Process() {
                 <span
                   className={`relative z-10 grid size-14 shrink-0 place-items-center rounded-full border transition-all duration-500 ${
                     on
-                      ? "border-red bg-red text-white shadow-[0_0_30px_-6px_rgb(229_9_32/0.8)]"
+                      ? "border-red bg-red text-ink shadow-[0_0_30px_-6px_rgb(246_178_122/0.8)]"
                       : done
                         ? "border-red/60 bg-ink text-red"
                         : "border-white/12 bg-ink text-white/50"

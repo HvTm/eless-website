@@ -13,7 +13,7 @@ export function CtaBanner() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-l from-transparent via-red to-transparent" aria-hidden="true" />
 
           <div className="relative">
-            <LogoMark tone="red" className="mx-auto mb-8 size-12 shadow-[0_0_50px_rgb(229_9_32/0.6)] rounded-xl" />
+            <LogoMark tone="red" className="mx-auto mb-8 size-12 shadow-[0_0_50px_rgb(246_178_122/0.6)] rounded-xl" />
             <h2 id="cta-title" className="font-display text-3xl leading-[1.35] font-extrabold text-balance sm:text-5xl lg:text-6xl">
               ابدأ معنا بأول موقع لمشروعك.
             </h2>

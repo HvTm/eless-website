@@ -5,7 +5,6 @@ import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Navbar } from "@/components/Navbar";
-import { ProjectFinder } from "@/components/ProjectFinder";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { Services } from "@/components/Services";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
@@ -16,7 +15,7 @@ export default function Home() {
     <MotionProvider>
       <a
         href="#main"
-        className="sr-only z-[60] rounded-full bg-red px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-4 focus:right-4"
+        className="sr-only z-[60] rounded-full bg-red px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:top-4 focus:right-4"
       >
         تخطَّ إلى المحتوى
       </a>
@@ -26,7 +25,6 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Services />
-        <ProjectFinder />
         <About />
         <WhyEless />
         <CtaBanner />

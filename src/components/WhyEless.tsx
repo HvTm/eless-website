@@ -40,7 +40,7 @@ export function WhyEless() {
               onMouseMove={onMove}
               className="spotlight group flex h-full gap-4 rounded-2xl border border-white/[0.07] bg-coal/70 p-6 transition-colors hover:border-red/35"
             >
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-red/10 text-red transition group-hover:bg-red group-hover:text-white">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-red/10 text-red transition group-hover:bg-red group-hover:text-ink">
                   <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
                 </span>
                 <div>

@@ -71,7 +71,7 @@ export function Navbar() {
                 {active === id && (
                   <motion.span
                     layoutId="nav-dot"
-                    className="absolute inset-x-0 -bottom-0.5 mx-auto h-1 w-1 rounded-full bg-red"
+                    className="absolute inset-x-0 -bottom-0.5 mx-auto h-1 w-1 rounded-full bg-sky"
                   />
                 )}
               </a>
@@ -122,7 +122,7 @@ export function Navbar() {
                     }`}
                   >
                     {label}
-                    {active === id && <span className="size-2 rounded-full bg-red" />}
+                    {active === id && <span className="size-2 rounded-full bg-sky" />}
                   </a>
                 </motion.li>
               ))}

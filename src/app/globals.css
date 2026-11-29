@@ -1,14 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #080808;
-  --color-coal: #121212;
-  --color-coal-2: #181818;
-  --color-line: #232323;
-  --color-red: #e50920;
-  --color-red-deep: #a10616;
-  --color-mute: #a0a0a0;
-  --color-white: #ffffff;
+  /* ELESS palette (2026-11-29): maroon #4A0D14, peach #F6B27A, cyan #19D3FF.
+     Token names are historical: "red" is the peach main accent, "sky" the cyan
+     secondary accent, "white" the warm off-white text, "ink" the maroon page,
+     "coal" the darker maroon cards. Text on solid peach/cyan must be ink. */
+  --color-ink: #4A0D14;
+  --color-coal: #3A0A10;
+  --color-coal-2: #420B12;
+  --color-line: #6A2530;
+  --color-red: #F6B27A;
+  --color-red-deep: #C98A57;
+  --color-sky: #19D3FF;
+  --color-mute: #D9B3A8;
+  --color-white: #FFF3EA;
 
   --font-display: var(--font-kufi), system-ui, sans-serif;
   --font-sans: var(--font-kufi), system-ui, sans-serif;
@@ -54,11 +59,11 @@ body {
 
 ::selection {
   background: var(--color-red);
-  color: var(--color-white);
+  color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-red);
+  outline: 2px solid var(--color-sky);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -100,7 +105,24 @@ body {
 }
 .group:hover .num-display,
 .num-display[data-active="true"] {
-  -webkit-text-stroke-color: rgb(229 9 32 / 0.9);
+  -webkit-text-stroke-color: rgb(246 178 122 / 0.9);
+}
+
+/* Hero movement: gears rotate around their own centre (local 0,0).
+   Duration is set inline per gear so meshing gears keep their true ratio. */
+.gear-cw,
+.gear-ccw {
+  transform-origin: 0 0;
+  animation: gear-spin 60s linear infinite;
+  will-change: transform;
+}
+.gear-ccw {
+  animation-direction: reverse;
+}
+@keyframes gear-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Page-wide faint grid, fading toward the bottom of the viewport */
@@ -170,7 +192,7 @@ body {
   transition: opacity 0.35s ease;
   background: radial-gradient(
     420px circle at var(--x, 50%) var(--y, 50%),
-    rgb(229 9 32 / 0.16),
+    rgb(246 178 122 / 0.16),
     transparent 60%
   );
 }

@@ -5,6 +5,7 @@ Arabic (RTL) marketing website for **ELESS**, a digital solutions company in Ira
 
 - **Framework:** Next.js 16 (App Router, Turbopack), React 19, TypeScript
 - **Styling:** Tailwind CSS v4, brand tokens in `src/app/globals.css`
+- **Brand palette:** maroon `#4A0D14` (background), peach `#F6B27A` (main accent, text on it is maroon), cyan `#19D3FF` (secondary accent), warm white `#FFF3EA` (text). Token names are historical: `red` = peach, `sky` = cyan, `white` = warm white, `ink` = maroon.
 - **Animation:** Motion (respects `prefers-reduced-motion`)
 - **Icons:** Lucide
 - **Fonts:** Noto Kufi Arabic (text), Space Grotesk (numbers), Unbounded (brand), self-hosted by `next/font`
@@ -89,12 +90,12 @@ src/
     globals.css      brand colours, number system (.num, .section-index), utilities
     icon.svg, apple-icon.png, robots.ts, sitemap.ts
   lib/
-    site.ts          ALL editable content: phones, Formspree, nav, services, process, finder options
+    site.ts          ALL editable content: phones, Formspree, nav, services, process, contact-form options
     styles.ts        shared button classes
   components/
-    Navbar, Hero, HeroVisual, Services (detail modal), ProjectFinder, About, Process (timeline),
+    Navbar, Hero, HeroVisual, Services (detail modal), About, Process (timeline),
     WhyEless, CtaBanner, Contact, ContactForm, Footer, WhatsAppFloat, ScrollProgress, MotionProvider
-    ui.tsx           Logo/Wordmark, PhoneCard, copy button, WhatsApp line picker, Reveal, SectionHeading
+    ui.tsx           Logo/Wordmark, PhoneDigits, copy button, WhatsApp line picker, Reveal, SectionHeading
 public/brand/        logo SVG/PNG files (current logo: public/brand/effortless/)
 brand-export/        high-resolution logo exports for print and social media
 ```
@@ -102,7 +103,7 @@ brand-export/        high-resolution logo exports for print and social media
 ## Editing content
 
 - **Phone numbers:** `PHONES` in `src/lib/site.ts`. Enter the local `07…` number; the readable `0772 769 9473` format, `tel:` and `wa.me` links are derived from it.
-- **Services, process steps, Project Finder options:** arrays in `src/lib/site.ts`.
+- **Services, process steps, contact-form business types:** arrays in `src/lib/site.ts`.
 - **Numbers in Arabic text:** wrap them in `className="num"` (or use `<PhoneDigits>`). It forces left-to-right order with `unicode-bidi: isolate`, so digits never flip inside RTL text.
 
 ## Content rules

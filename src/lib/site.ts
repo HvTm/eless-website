@@ -78,7 +78,6 @@ export const whatsappLink = (p: Phone, text?: string) =>
 export const NAV_LINKS = [
   { id: "home", label: "الرئيسية" },
   { id: "services", label: "خدماتنا" },
-  { id: "finder", label: "اكتشف حلّك" },
   { id: "about", label: "من نحن" },
   { id: "why", label: "لماذا ELESS" },
   { id: "contact", label: "تواصل معنا" },
@@ -266,23 +265,6 @@ export const PROCESS: { en: string; title: string; text: string; points: string[
   },
 ];
 
-/* ---------- Project Finder ---------- */
+/* ---------- Contact form options ---------- */
 
 export const BUSINESS_TYPES = ["محل تجاري", "شركة", "علامة تجارية", "مشروع ناشئ", "أخرى"] as const;
-
-export const FINDER_SOLUTIONS = [
-  "موقع إلكتروني",
-  "تطبيق هاتف",
-  "نظام إدارة",
-  "متجر إلكتروني",
-  "منظومة رقمية متكاملة",
-  "استشارة تقنية",
-] as const;
-
-export const FINDER_GOALS = [
-  "زيادة العملاء",
-  "تنظيم العمل",
-  "تحسين تجربة العملاء",
-  "التحول الرقمي",
-  "أكثر من هدف",
-] as const;
